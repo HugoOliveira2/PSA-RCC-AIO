@@ -30,6 +30,9 @@ namespace AioAssist
         public AioField Field;
         public string Kind;
         public bool MissingDescription;
+        public bool HasVehicleTest;
+        public ulong TestedValue;
+        public string TestDate = "", TestScope = "", TestResult = "", TestOrigin = "";
         public readonly List<AioCrossCandidate> Candidates = new List<AioCrossCandidate>();
         public string LinkLabel
         {
@@ -59,8 +62,19 @@ namespace AioAssist
             foreach (var item in (object[])root["entries"])
             {
                 var d = OfflineData.Object(item); string name = OfflineData.StringValue(d, "aio_name");
-                var entry = new AioCrossEntry { Field = data.Map.Fields.Single(f => f.Name == name), Kind = OfflineData.StringValue(d, "kind"), MissingDescription = (bool)d["lacks_aio_description"] };
+                var entry = new AioCrossEntry { Field = data.Map.AllFields.Single(f => f.Name == name), Kind = OfflineData.StringValue(d, "kind"), MissingDescription = (bool)d["lacks_aio_description"] };
                 if (entry.Field.Bits != OfflineData.StringValue(d, "aio_bits")) throw new FormatException("Bits AIO divergentes no cruzamento.");
+                bool alternative = d.ContainsKey("aio_alternative") && (bool)d["aio_alternative"];
+                if (alternative != entry.Field.Alternative) throw new FormatException("Origem AIO divergente no cruzamento.");
+                if (d.ContainsKey("vehicle_test"))
+                {
+                    var test = OfflineData.Object(d["vehicle_test"]);
+                    entry.HasVehicleTest = true;
+                    entry.TestedValue = ulong.Parse(OfflineData.StringValue(test, "value"), CultureInfo.InvariantCulture);
+                    if (entry.TestedValue > entry.Field.Max) throw new FormatException("Valor do teste fora da largura do campo.");
+                    entry.TestDate = OfflineData.StringValue(test, "date"); entry.TestScope = OfflineData.StringValue(test, "scope");
+                    entry.TestResult = OfflineData.StringValue(test, "result"); entry.TestOrigin = OfflineData.StringValue(test, "origin");
+                }
                 foreach (var value in (object[])d["candidates"])
                 {
                     var c = OfflineData.Object(value);
@@ -71,8 +85,24 @@ namespace AioAssist
                 }
                 data.Entries.Add(entry);
             }
-            if (data.Entries.Count != 292 || data.Entries.Select(e => e.Field.Name).Distinct().Count() != 292) throw new FormatException("Cruzamento incompleto/duplicado.");
+            if (data.Entries.Count != data.Map.AllFields.Count() || data.Entries.Select(e => e.Field.Name).Distinct().Count() != data.Map.AllFields.Count())
+                throw new FormatException("Cruzamento incompleto/duplicado.");
             return data;
+        }
+        public string Summary()
+        {
+            return Entries.Count + " campos (" + Map.Fields.Count + " principais + " + Map.AlternativeFields.Count + " alternativos) • " +
+                Entries.Count(e => e.Kind == "exact") + " vínculos por nome • " + Entries.Count(e => e.Kind == "position") +
+                " por posição • " + Entries.Count(e => e.Kind == "none") + " sem correspondente.";
+        }
+        public string VehicleTest(AioCrossEntry entry, byte[] payload)
+        {
+            if (!entry.HasVehicleTest) return "Sem teste no veículo registrado para este campo.";
+            ulong current = entry.Field.Read(payload);
+            return "Teste relatado pelo usuário em " + entry.TestDate + ": " + entry.TestResult + Environment.NewLine +
+                "Escopo: " + entry.TestScope + Environment.NewLine +
+                "Valor no arquivo aberto: " + current + (current == entry.TestedValue ? " (mesmo código testado)." : " (difere do código " + entry.TestedValue + " testado).") + Environment.NewLine +
+                "O relato valida esse resultado no conjunto informado; não valida os demais códigos ou outras centrais.";
         }
         public string Description(AioCrossEntry entry)
         { return entry.Candidates.Count == 0 ? "Sem descrição NAC correspondente" : string.Join(" / ", entry.Candidates.Select(c => TranslateDescription(c.Descriptions())).Distinct().ToArray()); }
@@ -162,7 +192,9 @@ namespace AioAssist
             { "No air conditioning", "Sem ar-condicionado" }, { "Manual air conditioning", "Ar-condicionado manual" },
             { "Dual-Zone Automatic Air Conditioning", "Ar-condicionado automático de duas zonas" }, { "Bi-zone", "Duas zonas" },
             { "Safety", "Segurança" }, { "Comfort", "Conforto" }, { "Vehicle access / Parking", "Acesso ao veículo / estacionamento" },
-            { "Instant consumption", "Consumo instantâneo" }, { "N/A", "Não aplicável / não informado" }
+            { "Instant consumption", "Consumo instantâneo" }, { "N/A", "Não aplicável / não informado" },
+            { "Rear", "Traseiro" }, { "Front / Rear", "Dianteiro / traseiro" },
+            { "Front + Side / Rear + Side", "Dianteiro e traseiro com laterais" }
         };
     }
 
@@ -179,29 +211,29 @@ namespace AioAssist
         public AioCrossView(Snapshot source)
         {
             var validation = new AioOfflineModel(); validation.SetCurrent(source); snapshot = source; payload = AioMap.Bytes(snapshot.Data["B1"]);
-            Text = "AIO Assist 0.6.1 — Cruzamento AIO × NAC (somente consulta)"; Size = new Size(1350, 870); MinimumSize = new Size(1050, 720);
+            Text = "AIO Assist 0.6.1.3 — Cruzamento AIO × NAC (somente consulta)"; Size = new Size(1350, 870); MinimumSize = new Size(1050, 720);
             StartPosition = FormStartPosition.CenterParent; Font = new Font("Segoe UI", 10);
             var root = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(14), ColumnCount = 1, RowCount = 6 };
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, 68)); root.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
             root.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); root.RowStyles.Add(new RowStyle(SizeType.Absolute, 190));
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, 43)); root.RowStyles.Add(new RowStyle(SizeType.Absolute, 44)); Controls.Add(root);
             root.Controls.Add(new Label { Dock = DockStyle.Fill, Text = "Arquivo: " + Path.GetFileName(snapshot.Name) + " | " + snapshot.Summary + Environment.NewLine +
-                "258 vínculos por nome • 29 candidatos por posição • 5 sem correspondente. Descrições e opções transferidas do NAC são hipóteses para AIO." + Environment.NewLine +
+                cross.Summary() + Environment.NewLine +
                 "Valores abaixo são extraídos do B1 da leitura AIO. Não são uma leitura de uma central NAC." }, 0, 0);
             var bar = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false };
             filter.DropDownStyle = ComboBoxStyle.DropDownList; filter.Width = 275;
-            filter.Items.AddRange(new object[] { "Sem descrição original AIO", "Todos", "Nome e layout relativo", "Nome igual; layout difere", "Candidato por posição", "Descrição NAC ambígua", "Sem correspondente" }); filter.SelectedIndex = 0;
+            filter.Items.AddRange(new object[] { "Sem descrição original AIO", "Todos", "Alternativos B1", "Com teste no veículo", "Nome e layout relativo", "Nome igual; layout difere", "Candidato por posição", "Descrição NAC ambígua", "Sem correspondente" }); filter.SelectedIndex = 0;
             search.Width = 420; bar.Controls.Add(filter); bar.Controls.Add(new Label { Text = "Buscar:", AutoSize = true, Padding = new Padding(8, 4, 0, 0) }); bar.Controls.Add(search);
             root.Controls.Add(bar, 0, 1);
             grid.Dock = DockStyle.Fill; grid.ReadOnly = true; grid.AllowUserToAddRows = false; grid.AllowUserToDeleteRows = false;
             grid.RowHeadersVisible = false; grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect; grid.MultiSelect = false; grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            foreach (var title in new[] { "Identificador AIO", "Valor AIO", "Descrição NAC (hipótese)", "Zona NAC", "AIO bits ← NAC bits", "Tipo de vínculo" }) grid.Columns.Add(title, title);
-            int[] weights = { 125, 38, 150, 39, 80, 95 }; for (int i = 0; i < weights.Length; i++) grid.Columns[i].FillWeight = weights[i];
+            foreach (var title in new[] { "Identificador AIO", "Valor AIO", "Descrição NAC (referência)", "Zona NAC", "AIO bits ← NAC bits", "Tipo de vínculo", "Origem AIO" }) grid.Columns.Add(title, title);
+            int[] weights = { 135, 38, 140, 39, 80, 95, 65 }; for (int i = 0; i < weights.Length; i++) grid.Columns[i].FillWeight = weights[i];
             grid.BackgroundColor = Color.White; root.Controls.Add(grid, 0, 2);
             detail.Multiline = true; detail.ReadOnly = true; detail.ScrollBars = ScrollBars.Vertical; detail.Dock = DockStyle.Fill; root.Controls.Add(detail, 0, 3);
             summary.Dock = DockStyle.Fill; root.Controls.Add(summary, 0, 4);
-            root.Controls.Add(new Label { Dock = DockStyle.Fill, Text = "Somente pesquisa. Esta tela não altera o mapa de gravação. NAC AMBIANCE_CURRENT não tem equivalente confirmado na AIO: a região correspondente é reservada no mapa AIO." }, 0, 5);
-            filter.SelectedIndexChanged += delegate { Populate(); }; search.TextChanged += delegate { Populate(); }; grid.SelectionChanged += delegate { Detail(); };
+            root.Controls.Add(new Label { Dock = DockStyle.Fill, Text = "Referências NAC são hipóteses para AIO. O teste ODS_TYPE_000=1 tem escopo próprio nos detalhes. Esta tela apenas consulta; a edição continua no editor B1." }, 0, 5);
+            filter.SelectedIndexChanged += delegate { Populate(); }; search.TextChanged += delegate { Populate(); }; grid.CurrentCellChanged += delegate { Detail(); };
             Populate();
         }
         private void Populate()
@@ -210,16 +242,21 @@ namespace AioAssist
             foreach (var e in cross.Entries)
             {
                 string description = cross.Description(e);
-                if (selected == "Sem descrição original AIO" ? !e.MissingDescription : selected != "Todos" && selected != e.LinkLabel) continue;
+                bool matches = selected == "Todos" || (selected == "Sem descrição original AIO" ? e.MissingDescription :
+                    selected == "Alternativos B1" ? e.Field.Alternative : selected == "Com teste no veículo" ? e.HasVehicleTest : selected == e.LinkLabel);
+                if (!matches) continue;
                 if ((e.Field.Name + " " + description + " " + string.Join(" ", e.Candidates.Select(c => c.Name + " " + c.Zone).ToArray())).IndexOf(search.Text, StringComparison.OrdinalIgnoreCase) < 0) continue;
                 string zones = string.Join(" / ", e.Candidates.Select(c => c.Zone).Distinct().ToArray());
                 string positions = e.Field.Bits + " ← " + string.Join(" / ", e.Candidates.Select(c => c.Bits).Distinct().ToArray());
-                int row = grid.Rows.Add(e.Field.Name, e.Field.Read(payload), description, zones, positions, e.LinkLabel); grid.Rows[row].Tag = e;
+                int row = grid.Rows.Add(e.Field.Name, e.Field.Read(payload), description, zones, positions, e.LinkLabel, e.Field.Alternative ? "Alternativo B1" : "Principal B1"); grid.Rows[row].Tag = e;
+                grid.Rows[row].Cells[0].ToolTipText = e.Field.Name;
+                if (e.Field.Alternative) grid.Rows[row].DefaultCellStyle.BackColor = Color.AliceBlue;
                 if (e.Kind == "position") grid.Rows[row].DefaultCellStyle.BackColor = Color.LightGoldenrodYellow;
                 else if (e.Kind == "exact" && (e.LinkLabel.Contains("difere") || e.LinkLabel.Contains("ambígua"))) grid.Rows[row].DefaultCellStyle.BackColor = Color.MistyRose;
                 shown++;
             }
-            summary.Text = shown + " / 292 campos exibidos. 188 sem descrição textual AIO; 166 deles têm descrição localizada no nac.json por meio do cruzamento.\nBytes começam em 1 dentro dos dados da zona. Nenhum campo reservado foi promovido a parâmetro.";
+            summary.Text = shown + " / " + cross.Entries.Count + " campos exibidos. " + cross.Entries.Count(e => e.MissingDescription) + " sem descrição textual AIO; " +
+                cross.Entries.Count(e => e.MissingDescription && e.Candidates.Any(c => c.Legacy.Length > 0)) + " deles têm descrição localizada no nac.json.\nBytes começam em 1. O relato de teste não altera o valor registrado no arquivo aberto.";
             Detail();
         }
         private void Detail()
@@ -228,7 +265,9 @@ namespace AioAssist
             if (e == null) { detail.Clear(); return; }
             var text = new StringBuilder();
             text.AppendLine("AIO: " + e.Field.Name + " | B1 " + e.Field.Bits + " | " + cross.Translations.Name(e.Field));
+            text.AppendLine("Origem AIO: " + (e.Field.Alternative ? "interpretação alternativa B1" : "mapa principal B1"));
             text.AppendLine("Valor da leitura AIO: " + cross.AioValue(e, payload));
+            if (e.HasVehicleTest) text.AppendLine(cross.VehicleTest(e, payload));
             text.AppendLine("Vínculo: " + e.LinkLabel + ". Coincidência de nome/posição não comprova comportamento no firmware AIO.");
             foreach (var c in e.Candidates)
             {
@@ -246,5 +285,7 @@ namespace AioAssist
         }
         public void SetSearch(string text) { search.Text = text; }
         public void ShowAll() { filter.SelectedItem = "Todos"; }
+        public void ShowAlternatives() { search.Clear(); filter.SelectedItem = "Alternativos B1"; }
+        public void ShowVehicleTests() { search.Clear(); filter.SelectedItem = "Com teste no veículo"; }
     }
 }

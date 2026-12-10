@@ -1,0 +1,6 @@
+Repetido em 10/12/2026: Arduino Uno compilado com IDE 1.8.x.
+Flash 25180/32256; SRAM global 1744/2048, 304 bytes restantes.
+PASS: 24 cenários host (integration, levels, standalone, diagnostic, filters, shutdown, quiet, transport, wrap, startup, bootfailure, recover, fresh, silentreset, interruptedwrite, persistent, sleeping, txstall, eepromfailure, recoverywrap, lowcurve, rapid, trace, feedback).
+PASS: driver real com SPI simulado, filtros 132/2048 incluindo 664, prioridades e abortos preservam TX0.
+HEX recompilado coincide com SHA-256 do release.json original.
+Sem abertura de COM, upload ou validação física durante esta publicação.

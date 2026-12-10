@@ -16,7 +16,7 @@ namespace AioAssist
             var snapshot = OfflineData.Load(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "examples", "leitura-anonimizada.json"));
             string original = snapshot.Data["B1"];
             model.SetCurrent(snapshot);
-            Check(model.Rows.Count == 292, "292 parametros da leitura real decodificados");
+            Check(model.Rows.Count == 312 && model.Rows.Count(r => r.Field.Alternative) == 20, "292 principais e 20 alternativos da leitura real decodificados");
             Check(snapshot.Summary.Contains("2026-10-17T19:53:34"), "data historica da captura preservada");
             Check(model.Rows.Single(r => r.Field.Name == "MANUFACTURER_S_BRAND").Meaning == "Citroën", "marca traduzida");
             Check(model.Rows.Single(r => r.Field.Name == "TYPE_AIR_CONDITIONING_MIXING").Meaning == "Uma zona", "climatizacao monozona traduzida");

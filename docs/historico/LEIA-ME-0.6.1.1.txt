@@ -1,0 +1,55 @@
+AIO ASSIST 0.6.1.1 — CATEGORIA AR-CONDICIONADO
+03/12/2026 — derivada da versão estável0.6.1
+
+ABRIR
+Execute AIO-Assist-0.6.1.1.exe. É uma atualização do aplicativo Windows.
+Use a mesma ligação e o mesmo firmware compatível com AIO Assist2.0.
+A versão0.6.1 foi preservada em sua pasta original.
+
+CATEGORIA NOVA
+1. Abra o editor Parâmetros AIO B1.
+2. Selecione Categoria: Ar-condicionado.
+3. A lista reúne25 campos de climatização do mapa B1, incluindo função,
+   tipos/zonas, regulagem, AC MAX, ventilação manual, incremento da
+   ventilação, AUTO, OFF, MONO, recirculação, distribuição, temperatura,
+   pré-condicionamento, qualidade do ar, ionizador, perfume e barra de estado.
+4. A busca funciona dentro da categoria e aceita descrição em português,
+   identificador técnico ou descrição original. Acentos são opcionais.
+5. Todos volta aos292 campos e limpa a busca. Temas volta à categoria
+   geral e pesquisa AMBIANCE.
+
+Os campos pertencem ao catálogo público; sua presença nessa lista não
+confirma que cada recurso exista na instalação do veículo.
+
+NOMES CONFIRMADOS NA AIO DO USUÁRIO
+Botão AC MAX:
+PRESENCE_AIR_CONDITIONING_TEMPERATURE_INCREASE, posição166.4.
+Controle manual do ventilador (botão touch):
+TOUCH_BUTTON_AIR_BLOWER_CONTROL, posição166.2.
+
+Esses nomes aparecem na grade. O identificador técnico e a descrição
+original continuam nos detalhes e na dica ao passar o mouse. As chaves
+gravadas em backup, os valores permitidos, endereços e máscaras são os mesmos.
+
+EDIÇÃO
+Escolher categoria ou pesquisar só filtra a tela. Alterações preparadas
+permanecem guardadas ao trocar o filtro, inclusive quando o campo fica oculto.
+O fluxo de leitura, preparação, revisão, backup, gravação e releitura
+é o da0.6.1. O reenvio manual existente também foi mantido.
+Os mapas originais não foram modificados; a camada de apresentação faz
+o agrupamento e exibe os nomes em português.
+
+VERIFICAÇÃO
+1426 verificações locais/simuladas passaram; nenhuma portaCOM foi aberta.
+Inclui os testes da0.6.1 e19 verificações novas do catálogo e da interface.
+Troca de categoria preserva base e proposta; consulta offline não habilita
+gravação. Testes confirmam máscaras e endereços originais de AC MAX e
+ventilador. Prévia do editor renderizada e conferida empreview-ac.png.
+
+ARQUIVOS
+AIO-Assist-0.6.1.1.exe: aplicativo principal.
+AIO-Consulta-Offline-0.6.1.1.exe: inicia a consulta offline.
+source: fontes, testes e build.ps1; compilação via.NET Framework doWindows.
+references/map-source: referências preservadas da0.6.1.
+SHA256SUMS.txt: hashes dos arquivos distribuídos.
+test-results-0.6.1.1.txt: resultado dos testes.

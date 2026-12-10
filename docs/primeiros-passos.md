@@ -8,7 +8,7 @@ O aplicativo foi preparado para Windows com .NET Framework 4.x e o sketch **ardu
 
 ## Primeiro explore offline
 
-Compile conforme [compilar.md](compilar.md) ou obtenha o pacote da Release. Abra `AIO-Assist-0.6.1.exe` e use as funções de consulta offline com `examples/leitura-anonimizada.json`. O segundo executável, `AIO-Consulta-Offline-0.6.1.exe`, é uma cópia do mesmo programa; seu nome não constitui bloqueio de escrita ou isolamento de hardware.
+Compile conforme [compilar.md](compilar.md) ou obtenha o pacote da Release. Abra `AIO-Assist-0.6.1.3.exe` e use as funções de consulta offline com `examples/leitura-anonimizada.json`. O segundo executável, `AIO-Consulta-Offline-0.6.1.3.exe`, é uma cópia do mesmo programa; seu nome não constitui bloqueio de escrita ou isolamento de hardware.
 
 Você pode consultar os parâmetros, os valores brutos e o cruzamento NAC sem conectar a central. Editar o JSON em `src/references` não muda um executável já compilado: os mapas são incorporados na compilação.
 

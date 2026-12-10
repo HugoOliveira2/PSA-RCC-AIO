@@ -1,0 +1,41 @@
+ENSAIO REAL DA RETRANSMISSAO CORRETIVA361 — 02/12/2026
+
+Relato do usuario:menu aparece,mas alterna ligado/desligado e pisca.
+Resultado:exibicao provocada pela copia361,sem estabilidade funcional.
+Nao declarar a5.1-rc1 como solucao definitiva nem aumentar a taxa de
+envio como se isso eliminasse a mensagem original daBSI.
+
+Fonte preservada:
+can-clima-proxy/modulo_c4_menu_teste/logs/
+20261202-163647-209-menu-aio-teste.log.
+SHA256:178c8de25e86e2921118886b7b4f1c8677e703d6bba78b6dd6efe7924a0795be.
+
+MENUON16:37:04.744;MENUOFF16:37:16.974,horarios doPC-03:00.
+TX25,confirmados25,reflexos0,descartados0 ao encerrar manualmente.
+retorno260=0:nao foi enviadaMENUSTATEON/teclaR. O ensaio avaliou a
+presenca361,nao a estabilidade da confirmacao de nivel/ativacao260.
+Todas as amostras mostram361 ausente no RX e260nivel6/ON1.
+Pedidos15B0->95,mas nenhuma preferencia valida foi adotada:fontePADRAO,
+ambienteOFF/nivel3 durante toda a captura;ultimo raw15B6,valido0,ON1.
+Durante a janela ativa,D5calculado permaneceu0;alvo0 emtodas as42amostras.
+Valores duty24 e6 so aparecem durante a inicializacao,antes deMENUON.
+
+Contador perdasCAN0 durante o experimento e1 aposMENUOFF. O log nao
+informa a origem desse incremento. H1/pronto1 consta imediatamente
+aposMENUOFF;nao ha status de clima posterior suficiente para garantir
+continuidade deH apos o incremento. Nao atribuir esse evento a uma causa
+especifica nem ao piscar sem captura adicional de erro/overflow.
+logs_descartados0 emtodas as amostras.
+
+INTERPRETACAO
+BSI continua enviando ausencia eArduino envia presenca depois do quadro
+real. A alternancia relatada e coerente com a AIO reagindo aos dois
+estados. O ensaio valida o campo de presenca na montagem,mas mostra
+que a estrategia de copia emparalelo nao foi estavel para essa tela.
+UmMCP emderivacao nao suprime quadros que chegam aAIO pelo mesmo parCAN.
+Para impedir esse conflito,considerar anuncio correto na origemBSI ou
+filtragem antes daAIO emsegmento separado comduas interfacesCAN.
+Essa segunda interface teria papel de ponte;nao seria o diagnostico.
+Nenhuma nova versao ou alteracao eletrica foi aplicada nesta analise.
+
+Resumo estruturado:TESTE-MENU-20261202-163647.json nesta pasta.

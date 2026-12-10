@@ -4,10 +4,10 @@
   "source": "https://github.com/prototux/PSA-RE",
   "aioSourceSha256": "b4d6140aed8699d666a2a7d2dd91ff54f9776be01748ecd036b756fd3b9c3409",
   "legacySourceSha256": "13f9aa443e95d93593030e8d0527e194a747eabb1125860facb3f158a29fe4b5",
-  "scope": "Base NAC layouts. All transferred descriptions and enum labels are research hypotheses for AIO.",
+  "scope": "292 original AIO fields and 20 alternative fields. NAC labels are hypotheses; vehicle tests have explicit scope and value.",
   "counts": {
-    "exact": 258,
-    "position": 29,
+    "exact": 276,
+    "position": 31,
     "none": 5
   },
   "entries": [
@@ -15441,6 +15441,862 @@
       "lacks_aio_description": false,
       "kind": "none",
       "candidates": []
+    },
+    {
+      "aio_name": "BLACKPANEL_BUTTON",
+      "aio_bits": "1.6",
+      "aio_alternative": true,
+      "lacks_aio_description": false,
+      "kind": "exact",
+      "candidates": [
+        {
+          "name": "BLACKPANEL_BUTTON",
+          "zone": "2126",
+          "bits": "1.6",
+          "type": "uint",
+          "description": "Blackpanel button",
+          "choices": {
+            "0": "Button absent",
+            "1": "Button present"
+          },
+          "source": "diag/AEE2010.ev/BTEL/NAC/dids/2126.yml",
+          "variants": [],
+          "same_width": true,
+          "byte_aligned": true,
+          "delta_bits": 0,
+          "legacy": [
+            {
+              "name": "CPUSH_BLACK_PANEL",
+              "code": "DR7",
+              "description": "Blackpanel button",
+              "choices": {},
+              "mask": "40",
+              "pos": "04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "aio_name": "CPUSH_COLORCLUST_000",
+      "aio_bits": "1.5",
+      "aio_alternative": true,
+      "lacks_aio_description": true,
+      "kind": "exact",
+      "candidates": [
+        {
+          "name": "CPUSH_COLORCLUST_000",
+          "zone": "2126",
+          "bits": "1.5",
+          "type": "uint",
+          "description": "CPUSH_COLORCLUST_000",
+          "choices": {},
+          "source": "diag/AEE2010.ev/BTEL/NAC/dids/2126.yml",
+          "variants": [],
+          "same_width": true,
+          "byte_aligned": true,
+          "delta_bits": 0,
+          "legacy": [
+            {
+              "name": "CPUSH_COLORCLUST",
+              "code": "DR8",
+              "description": "Instrument panel themes (iCockpit Amplify)",
+              "choices": {},
+              "mask": "20",
+              "pos": "04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "aio_name": "CHECK_BUTTON",
+      "aio_bits": "1.4",
+      "aio_alternative": true,
+      "lacks_aio_description": false,
+      "kind": "exact",
+      "candidates": [
+        {
+          "name": "CHECK_BUTTON",
+          "zone": "2126",
+          "bits": "1.4",
+          "type": "uint",
+          "description": "Check\" button",
+          "choices": {
+            "0": "Button absent",
+            "1": "Button present"
+          },
+          "source": "diag/AEE2010.ev/BTEL/NAC/dids/2126.yml",
+          "variants": [],
+          "same_width": true,
+          "byte_aligned": true,
+          "delta_bits": 0,
+          "legacy": [
+            {
+              "name": "CPUSH_CHECK",
+              "code": "DR9",
+              "description": "\"CHECK\" button",
+              "choices": {},
+              "mask": "10",
+              "pos": "04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "aio_name": "CPUSH_DOMELIGHT_000",
+      "aio_bits": "1.2",
+      "aio_alternative": true,
+      "lacks_aio_description": true,
+      "kind": "exact",
+      "candidates": [
+        {
+          "name": "CPUSH_DOMELIGHT_000",
+          "zone": "2126",
+          "bits": "1.2",
+          "type": "uint",
+          "description": "CPUSH_DOMELIGHT_000",
+          "choices": {},
+          "source": "diag/AEE2010.ev/BTEL/NAC/dids/2126.yml",
+          "variants": [],
+          "same_width": true,
+          "byte_aligned": true,
+          "delta_bits": 0,
+          "legacy": [
+            {
+              "name": "CPUSH_DOMELIGHT",
+              "code": "DRB",
+              "description": "CPUSH DOMELIGHT",
+              "choices": {},
+              "mask": "04",
+              "pos": "04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "aio_name": "DIAGNOSTIC_MODE_ACTIVE",
+      "aio_bits": "9.6",
+      "aio_alternative": true,
+      "lacks_aio_description": false,
+      "kind": "exact",
+      "candidates": [
+        {
+          "name": "DIAGNOSTIC_MODE_ACTIVE",
+          "zone": "2128",
+          "bits": "1.6",
+          "type": "uint",
+          "description": "Diagnostic mode active",
+          "choices": {
+            "0": "Yes",
+            "1": "NO"
+          },
+          "source": "diag/AEE2010.ev/BTEL/NAC/dids/2128.yml",
+          "variants": [],
+          "same_width": true,
+          "byte_aligned": true,
+          "delta_bits": 64,
+          "legacy": [
+            {
+              "name": "ENGINEERING_MODE",
+              "code": "DTR",
+              "description": "Expert menu activation",
+              "choices": {},
+              "mask": "40",
+              "pos": "04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "aio_name": "RVC_LEGAL_000",
+      "aio_bits": "66.5",
+      "aio_alternative": true,
+      "lacks_aio_description": true,
+      "kind": "exact",
+      "candidates": [
+        {
+          "name": "RVC_LEGAL_000",
+          "zone": "2106",
+          "bits": "1.5",
+          "type": "bool",
+          "description": "RVC_LEGAL_000",
+          "choices": {},
+          "source": "diag/AEE2010.ev/BTEL/NAC/dids/2106.yml",
+          "variants": [],
+          "same_width": true,
+          "byte_aligned": true,
+          "delta_bits": 520,
+          "legacy": [
+            {
+              "name": "RVC_LEGAL",
+              "code": "DUB",
+              "description": "Legal notice displayed on the multifunction touch screen (Reversing assistance camera)",
+              "choices": {},
+              "mask": "20",
+              "pos": "04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "aio_name": "DISPLAY_MANUFACTURER_BRAND_VISUAL_REVERSING",
+      "aio_bits": "66.4",
+      "aio_alternative": true,
+      "lacks_aio_description": false,
+      "kind": "exact",
+      "candidates": [
+        {
+          "name": "DISPLAY_MANUFACTURER_BRAND_VISUAL_REVERSING",
+          "zone": "2106",
+          "bits": "1.4",
+          "type": "bool",
+          "description": "Display of the manufacturer brand on the visual reversing assistance camera",
+          "choices": {
+            "0": "Display off",
+            "1": "Displaying activated"
+          },
+          "source": "diag/AEE2010.ev/BTEL/NAC/dids/2106.yml",
+          "variants": [],
+          "same_width": true,
+          "byte_aligned": true,
+          "delta_bits": 520,
+          "legacy": [
+            {
+              "name": "RVC_REF",
+              "code": "DUC",
+              "description": "Display of the manufacturer on the visual reversing assistance camera",
+              "choices": {},
+              "mask": "10",
+              "pos": "04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "aio_name": "MIRRORLINK_FUNCTION",
+      "aio_bits": "72.4",
+      "aio_alternative": true,
+      "lacks_aio_description": false,
+      "kind": "position",
+      "candidates": [
+        {
+          "name": "DISPLAYING_MIRRORLINK_TOUCH_BUTTON",
+          "zone": "2108",
+          "bits": "5.4",
+          "type": "bool",
+          "description": "Displaying of the \"MIRRORlink\" touch button",
+          "choices": {
+            "0": "Display off",
+            "1": "Displaying activated"
+          },
+          "source": "diag/AEE2010.ev/BTEL/NAC/dids/2108.yml",
+          "variants": [
+            "A9_V1",
+            "A88_V1",
+            "B6_*",
+            "B7_V1",
+            "B8_V2",
+            "B75C_V1",
+            "B78_*",
+            "C84C_V1",
+            "K0_V2",
+            "M3_*",
+            "P8_V1",
+            "P8_V2",
+            "P8_V3",
+            "T9_*",
+            "TX9_*",
+            "W2_V1",
+            "X7RR_V1",
+            "X8_V1",
+            "X8_V2",
+            "X8_V3"
+          ],
+          "same_width": true,
+          "byte_aligned": true,
+          "delta_bits": 536,
+          "legacy": [
+            {
+              "name": "DIAG_ML_ON_OFF",
+              "code": "DUZ",
+              "description": "\"MirrorLink\" function",
+              "choices": {},
+              "mask": "10",
+              "pos": "08"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "aio_name": "ODS_TYPE_000",
+      "aio_bits": "76.4-76.3",
+      "aio_alternative": true,
+      "lacks_aio_description": true,
+      "kind": "exact",
+      "candidates": [
+        {
+          "name": "ODS_TYPE_000",
+          "zone": "2108",
+          "bits": "9.4-9.3",
+          "type": "uint",
+          "description": "ODS_TYPE_000",
+          "choices": {},
+          "source": "diag/AEE2010.ev/BTEL/NAC/dids/2108.yml",
+          "variants": [
+            "A9_V1",
+            "A88_V1",
+            "B6_*",
+            "B7_V1",
+            "B8_V2",
+            "B75C_V1",
+            "B78_*",
+            "C84C_V1",
+            "K0_V2",
+            "M3_*",
+            "P8_V1",
+            "P8_V2",
+            "P8_V3",
+            "T9_*",
+            "TX9_*",
+            "W2_V1",
+            "X7RR_V1",
+            "X8_V1",
+            "X8_V2",
+            "X8_V3"
+          ],
+          "same_width": true,
+          "byte_aligned": true,
+          "delta_bits": 536,
+          "legacy": [
+            {
+              "name": "ODS_TYPE",
+              "code": "E88",
+              "description": "Type of obstacle detection system",
+              "choices": {
+                "0": "Rear",
+                "1": "Front / Rear",
+                "2": "Front + Side / Rear + Side"
+              },
+              "mask": "18",
+              "pos": "12"
+            }
+          ]
+        }
+      ],
+      "vehicle_test": {
+        "value": 1,
+        "date": "2026-12-04",
+        "scope": "AIO instalada no C4 Lounge do usuario, com PARKING_ASSISTANCE=1.",
+        "result": "Usuario confirmou que as barras dianteiras passaram a aparecer ao gravar ODS_TYPE_000=1.",
+        "origin": "Relato do usuario nesta conversa; sem captura fisica feita pela ferramenta."
+      }
+    },
+    {
+      "aio_name": "PERSONALIZATION_CFG_000",
+      "aio_bits": "76.2",
+      "aio_alternative": true,
+      "lacks_aio_description": true,
+      "kind": "exact",
+      "candidates": [
+        {
+          "name": "PERSONALIZATION_CFG_000",
+          "zone": "2108",
+          "bits": "9.2",
+          "type": "bool",
+          "description": "PERSONALIZATION_CFG_000",
+          "choices": {},
+          "source": "diag/AEE2010.ev/BTEL/NAC/dids/2108.yml",
+          "variants": [
+            "A9_V1",
+            "A88_V1",
+            "B6_*",
+            "B7_V1",
+            "B8_V2",
+            "B75C_V1",
+            "B78_*",
+            "C84C_V1",
+            "K0_V2",
+            "M3_*",
+            "P8_V1",
+            "P8_V2",
+            "P8_V3",
+            "T9_*",
+            "TX9_*",
+            "W2_V1",
+            "X7RR_V1",
+            "X8_V1",
+            "X8_V2",
+            "X8_V3"
+          ],
+          "same_width": true,
+          "byte_aligned": true,
+          "delta_bits": 536,
+          "legacy": [
+            {
+              "name": "PERSO_CFG",
+              "code": "EIO",
+              "description": "Instrument panel personalization",
+              "choices": {},
+              "mask": "04",
+              "pos": "12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "aio_name": "OBSTACLE_DETECTION",
+      "aio_bits": "81.4",
+      "aio_alternative": true,
+      "lacks_aio_description": false,
+      "kind": "exact",
+      "candidates": [
+        {
+          "name": "OBSTACLE_DETECTION",
+          "zone": "210C",
+          "bits": "2.4",
+          "type": "bool",
+          "description": "Obstacle detection",
+          "choices": {
+            "0": "Function absent",
+            "1": "Function present"
+          },
+          "source": "diag/AEE2010.ev/BTEL/NAC/dids/210C.yml",
+          "variants": [],
+          "same_width": true,
+          "byte_aligned": true,
+          "delta_bits": 632,
+          "legacy": [
+            {
+              "name": "CONF_DOP",
+              "code": "DR4",
+              "description": "Obstacle detection",
+              "choices": {},
+              "mask": "10",
+              "pos": "05"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "aio_name": "TYPE_MULTIFUNCTION_TOUCH_SCREEN",
+      "aio_bits": "83.6-83.3",
+      "aio_alternative": true,
+      "lacks_aio_description": false,
+      "kind": "exact",
+      "candidates": [
+        {
+          "name": "TYPE_MULTIFUNCTION_TOUCH_SCREEN",
+          "zone": "210F",
+          "bits": "1.6-1.3",
+          "type": "enum",
+          "description": "Type of multifunction touch screen",
+          "choices": {
+            "1": "Screen DG4TP",
+            "2": "Screen DGT8C",
+            "3": "Screen DGT7CFF",
+            "4": "Screen DGT7C"
+          },
+          "source": "diag/AEE2010.ev/BTEL/NAC/dids/210F.yml",
+          "variants": [],
+          "same_width": true,
+          "byte_aligned": true,
+          "delta_bits": 656,
+          "legacy": [
+            {
+              "name": "ATT_DG_CHX_CAL_ECRAN",
+              "code": "DBM",
+              "description": "Touch screen type (Dummy setting)",
+              "choices": {
+                "1": "DG4TP Screen",
+                "2": "DGT8C Screen",
+                "3": "DGT7CFF Screen",
+                "4": "DGT7C Screen"
+              },
+              "mask": "78",
+              "pos": "04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "aio_name": "TRAFFIC_DATA_DISPLAY",
+      "aio_bits": "101.3",
+      "aio_alternative": true,
+      "lacks_aio_description": false,
+      "kind": "position",
+      "candidates": [
+        {
+          "name": "EXPORT_INFO_TRAFFIC_000",
+          "zone": "2116",
+          "bits": "3.3",
+          "type": "uint",
+          "description": "EXPORT_INFO_TRAFFIC_000",
+          "choices": {},
+          "source": "diag/AEE2010.ev/BTEL/NAC/dids/2116.yml",
+          "variants": [
+            "A9_V1",
+            "A88_V1",
+            "B6_*",
+            "B7_V1",
+            "B8_V2",
+            "B75C_V1",
+            "B78_*",
+            "C84C_V1",
+            "K0_V2",
+            "M3_*",
+            "P8_V1",
+            "P8_V2",
+            "P8_V3",
+            "T9_*",
+            "TX9_*",
+            "W2_V1",
+            "X7RR_V1",
+            "X8_V1",
+            "X8_V2",
+            "X8_V3"
+          ],
+          "same_width": true,
+          "byte_aligned": true,
+          "delta_bits": 784,
+          "legacy": []
+        }
+      ]
+    },
+    {
+      "aio_name": "BEIDOU_GPS_CHOICE_000",
+      "aio_bits": "103.6",
+      "aio_alternative": true,
+      "lacks_aio_description": true,
+      "kind": "exact",
+      "candidates": [
+        {
+          "name": "BEIDOU_GPS_CHOICE_000",
+          "zone": "2116",
+          "bits": "5.6",
+          "type": "uint",
+          "description": "BEIDOU_GPS_CHOICE_000",
+          "choices": {},
+          "source": "diag/AEE2010.ev/BTEL/NAC/dids/2116.yml",
+          "variants": [
+            "A9_V1",
+            "A88_V1",
+            "B6_*",
+            "B7_V1",
+            "B8_V2",
+            "B75C_V1",
+            "B78_*",
+            "C84C_V1",
+            "K0_V2",
+            "M3_*",
+            "P8_V1",
+            "P8_V2",
+            "P8_V3",
+            "T9_*",
+            "TX9_*",
+            "W2_V1",
+            "X7RR_V1",
+            "X8_V1",
+            "X8_V2",
+            "X8_V3"
+          ],
+          "same_width": true,
+          "byte_aligned": true,
+          "delta_bits": 784,
+          "legacy": []
+        }
+      ]
+    },
+    {
+      "aio_name": "TYPE_FM1_AM_AERIAL",
+      "aio_bits": "104.2",
+      "aio_alternative": true,
+      "lacks_aio_description": false,
+      "kind": "exact",
+      "candidates": [
+        {
+          "name": "TYPE_FM1_AM_AERIAL",
+          "zone": "2117",
+          "bits": "1.2",
+          "type": "bool",
+          "description": "Type of FM1/AM aerial",
+          "choices": {
+            "0": "Passive aerial",
+            "1": "Active aerial"
+          },
+          "source": "diag/AEE2010.ev/BTEL/NAC/dids/2117.yml",
+          "variants": [],
+          "same_width": true,
+          "byte_aligned": true,
+          "delta_bits": 824,
+          "legacy": [
+            {
+              "name": "ANTENNE_1",
+              "code": "BFO",
+              "description": "FM1/AM Antenna Activated",
+              "choices": {},
+              "mask": "04",
+              "pos": "04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "aio_name": "PVC_PUSH_PANEL_000",
+      "aio_bits": "163.6",
+      "aio_alternative": true,
+      "lacks_aio_description": true,
+      "kind": "exact",
+      "candidates": [
+        {
+          "name": "PVC_PUSH_PANEL_000",
+          "zone": "2105",
+          "bits": "1.6",
+          "type": "bool",
+          "description": "PVC_PUSH_PANEL_000",
+          "choices": {},
+          "source": "diag/AEE2010.ev/BTEL/NAC/dids/2105.yml",
+          "variants": [],
+          "same_width": true,
+          "byte_aligned": true,
+          "delta_bits": 1296,
+          "legacy": [
+            {
+              "name": "DG_PVC_PUSH_PANEL",
+              "code": "DMY",
+              "description": "Physical Button \"Front Camera\"",
+              "choices": {},
+              "mask": "40",
+              "pos": "04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "aio_name": "PVC_PUSH_POS_000",
+      "aio_bits": "163.5-163.1",
+      "aio_alternative": true,
+      "lacks_aio_description": true,
+      "kind": "exact",
+      "candidates": [
+        {
+          "name": "PVC_PUSH_POS_000",
+          "zone": "2105",
+          "bits": "1.5-1.1",
+          "type": "uint",
+          "description": "PVC_PUSH_POS_000",
+          "choices": {},
+          "source": "diag/AEE2010.ev/BTEL/NAC/dids/2105.yml",
+          "variants": [],
+          "same_width": true,
+          "byte_aligned": true,
+          "delta_bits": 1296,
+          "legacy": [
+            {
+              "name": "DG_PVC_PUSH_POS",
+              "code": "DMN",
+              "description": "Touch button Position \"Front Camera\"",
+              "choices": {},
+              "mask": "3E",
+              "pos": "04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "aio_name": "AUXILIARY_AUDIO_INPUT",
+      "aio_bits": "175.6",
+      "aio_alternative": true,
+      "lacks_aio_description": false,
+      "kind": "exact",
+      "candidates": [
+        {
+          "name": "AUXILIARY_AUDIO_INPUT",
+          "zone": "212F",
+          "bits": "1.6",
+          "type": "bool",
+          "description": "Auxiliary audio input",
+          "choices": {},
+          "source": "diag/AEE2010.ev/BTEL/NAC/dids/212F.yml",
+          "variants": [
+            "A9_V1",
+            "A55P_V1",
+            "A88C_V1",
+            "A88_V1",
+            "B6_*",
+            "B7_V1",
+            "B8_V2",
+            "B75C_V1",
+            "B78_*",
+            "C84C_*",
+            "D34_*",
+            "E3_V1",
+            "K0_V2",
+            "K9_*",
+            "M3_*",
+            "P2JO_*",
+            "P2_*",
+            "P8_*",
+            "R8_*",
+            "T9_*",
+            "TX9_*",
+            "W2_V1",
+            "X7RR_V1",
+            "X8_*",
+            "X74_*",
+            "X83_*"
+          ],
+          "same_width": true,
+          "byte_aligned": true,
+          "delta_bits": 1392,
+          "legacy": [
+            {
+              "name": "ENT_AUDIO",
+              "code": "AWG",
+              "description": "Auxiliary audio input (AUX)",
+              "choices": {},
+              "mask": "40",
+              "pos": "04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "aio_name": "MOOD_GRID_000",
+      "aio_bits": "175.4",
+      "aio_alternative": true,
+      "lacks_aio_description": true,
+      "kind": "exact",
+      "candidates": [
+        {
+          "name": "MOOD_GRID_000",
+          "zone": "212F",
+          "bits": "1.4",
+          "type": "bool",
+          "description": "MOOD_GRID_000",
+          "choices": {},
+          "source": "diag/AEE2010.ev/BTEL/NAC/dids/212F.yml",
+          "variants": [
+            "A9_V1",
+            "A55P_V1",
+            "A88C_V1",
+            "A88_V1",
+            "B6_*",
+            "B7_V1",
+            "B8_V2",
+            "B75C_V1",
+            "B78_*",
+            "C84C_*",
+            "D34_*",
+            "E3_V1",
+            "K0_V2",
+            "K9_*",
+            "M3_*",
+            "P2JO_*",
+            "P2_*",
+            "P8_*",
+            "R8_*",
+            "T9_*",
+            "TX9_*",
+            "W2_V1",
+            "X7RR_V1",
+            "X8_*",
+            "X74_*",
+            "X83_*"
+          ],
+          "same_width": true,
+          "byte_aligned": true,
+          "delta_bits": 1392,
+          "legacy": [
+            {
+              "name": "MOOD_GRID",
+              "code": "ED3",
+              "description": "MOOD GRIDFEATURE",
+              "choices": {},
+              "mask": "10",
+              "pos": "04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "aio_name": "AUDIO_PRESET_LIVE_000",
+      "aio_bits": "175.3",
+      "aio_alternative": true,
+      "lacks_aio_description": true,
+      "kind": "exact",
+      "candidates": [
+        {
+          "name": "AUDIO_PRESET_LIVE_000",
+          "zone": "212F",
+          "bits": "1.3",
+          "type": "bool",
+          "description": "AUDIO_PRESET_LIVE_000",
+          "choices": {},
+          "source": "diag/AEE2010.ev/BTEL/NAC/dids/212F.yml",
+          "variants": [
+            "A9_V1",
+            "A55P_V1",
+            "A88C_V1",
+            "A88_V1",
+            "B6_*",
+            "B7_V1",
+            "B8_V2",
+            "B75C_V1",
+            "B78_*",
+            "C84C_*",
+            "D34_*",
+            "E3_V1",
+            "K0_V2",
+            "K9_*",
+            "M3_*",
+            "P2JO_*",
+            "P2_*",
+            "P8_*",
+            "R8_*",
+            "T9_*",
+            "TX9_*",
+            "W2_V1",
+            "X7RR_V1",
+            "X8_*",
+            "X74_*",
+            "X83_*"
+          ],
+          "same_width": true,
+          "byte_aligned": true,
+          "delta_bits": 1392,
+          "legacy": [
+            {
+              "name": "AUDIO_PRESET_LIVE",
+              "code": "EGQ",
+              "description": "Audio Preset Live",
+              "choices": {},
+              "mask": "08",
+              "pos": "04"
+            }
+          ]
+        }
+      ]
     }
-  ]
+  ],
+  "primary_fields": 292,
+  "alternative_fields": 20,
+  "alternative_counts": {
+    "exact": 18,
+    "position": 2
+  }
 }

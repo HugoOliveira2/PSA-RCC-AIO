@@ -1,0 +1,77 @@
+C4 FINAL6.2.2 — AJUSTE DAS TRÊS POSIÇÕES SUPERIORES — 04/12/2026
+
+Base6.2.1, confirmada funcionando pelo usuário. Nesta versão a única
+mudança funcional no código de produção é a tabela de duty ambiente:
+
+AIO       códigoCAN       PWM6.2.1       PWM6.2.2
+MIN          0                0              0
+2            1                1              1
+3            2                2              2
+4            3                4              4
+5            4                8             12
+6            5               16             24
+MAX          6               32             48
+
+As três posições superiores recebem50% a mais de comando PWM. Isso não
+significa50% de luminosidade percebida. MAX agora48/255, cerca de18,8%
+do comando máximo. Mantém a preferência por uma faixa ambiente baixa.
+Cortesia255 e rampa2s preservadas. MIN continua apagado.
+
+INSTALAR
+1. Extraia toda a pasta. Feche AIO Assist e Monitor Serial.
+2. Abra modulo_c4_final_assist_622.ino na IDEArduino, selecione Uno e
+   a COM correta e grave, mantendo .cpp/.h e src junto do .ino.
+3. Teste5,6,MAX com portas fechadas e cortesia/teto apagados, ignição e
+   lanternas ligadas. Espere3s após selecionar o último nível.
+Usa a mesma ligação e a EEPROM da6.2.1; não é necessário recapturar a base.
+Esta versão foi compilada/testada localmente; não foi gravada pela ferramenta.
+
+HARDWARE
+Uno16MHz; único MCP8MHz, CS D9, CAN conforto125k, SPI1MHz.
+D10 HIGH; SPI D11/D12/D13. D2 botão desembaciador, D4 indicadorPNP ativoLOW.
+D3 PS2561 INPUT_PULLUP/ativoLOW. D5 PWM lógico ativoHIGH para o módulo.
+D5 é controle, não alimentação dos LEDs12V.
+
+FUNÇÕES HERDADAS
+Temperatura do passageiro LO..HI, AC MAX/retorno, desembaciador e indicação.
+Recuperação CAN com espera crescente1/2/4/8/16/30s; watchdogUno/Optiboot2s;
+requalificação de fontes recentes; salvamento do passageiro após desligamento
+estável2s. Correção do bit reservado de máscara do MCP da6.2.1 preservada.
+O driverCAN foi comparado por hash e é idêntico ao da6.2.1.
+
+Ambiente depende de ignição/lanternas recentes e CAN saudável. Cortesia
+tem prioridade até255, mesmo emMIN; rampa2s e limite10min sem ignição.
+BitON/OFF da AIO continua ignorado; nível é a preferência. Pedido15B
+exige DLC8, flagbit2 do segundo byte e código0..6. Preferência salva
+após2s sem nova alteração, no mesmo formatoEEPROM; padrão3 se não houver
+registro válido. O260 daBSI não sobrescreve o nível local.
+
+Correções361/168/260 automáticas; resposta260 atualizada após mudança
+válida com fonte real recente. Um MCP em paralelo mantém os quadros
+originais daBSI, portanto a linha do menu pode continuar piscando.
+
+AIO ASSIST E MONITOR
+Protocolo2.0, serial115200,764:664, compatibilidade existente0.6.1/0.6.1.1.
+LeiturasFE/B0/82/80/B1/B2 e escritaB1 de180bytes, com respostas reais.
+Operação interrompida não é repetida automaticamente. Reconectar no app.
+MONITORAR.cmd mostra rótuloAIO/codigoCAN separados e salva log bruto.
+Confirma firmware6.2.2; consulta!STATUS a cada5s. Feche-o antes do AIO Assist.
+Não solicita reset porDTR; alguns drivers podem reiniciar a placa ao abrirCOM.
+
+REQ15B registra mudanças no payload/DLC e o nível aplicado ao receber.
+RX15B conta todas as recepções; eventos_perdidos conta descartes apenas
+da fila de rastreio de dois eventos, não perda física deCAN. V ou764:664
+silenciam o rastreio. Não é um sniffer completo do barramento.
+!INFO / !STATUS / !RECUP / !RX15B consultam informações.
+!MONON / !MONOFF ativam/desativam registro.
+!AMBLEVEL 0..6 seleciona código local; !AMBOFF=MIN; !AMBON=nível ou3.
+!PWMON / !PWMOFF; !MENUON / !MENUOFF / !MENUSTATUS.
+!TESTPWM usa128 por10s para bancada. S pertence ao AIO Assist.
+
+VALIDAÇÃO
+24cenários host + driver real com SPI simulado passaram.
+Flash25180/32256; SRAM global1744/2048,304bytes para pilha/locais/interrupções.
+Não foi medida pilha máxima nem realizada validação física desta nova escala.
+compilar.ps1 geraHEX; testar.ps1 executa os ensaios existentes.
+Ver VALIDACAO.txt, release.json e SHA256SUMS.txt.
+COPYING:GPL-3.0-or-later; driverMCP2515 local com licençaMIT emsrc.

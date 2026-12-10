@@ -1,17 +1,19 @@
 # Descobertas e limites da evidência
 
+**Atualização:** veja o [resumo de 10/12/2026](resumo-2026-12-10.md) para os 312 campos, Uno 6.2.2 e descobertas posteriores. As seções abaixo preservam o histórico inicial.
+
 Consolidei a pesquisa inicial em 30/10/2026 e atualizei a climatização em **03/11/2026**. Preservei as datas dos registros históricos para não misturar hipóteses antigas com os testes que fiz depois.
 
 | Tema | Evidência disponível | Limite |
 | --- | --- | --- |
 | Protocolo AIO | KWP-PSA2000; requisição CAN 0x764 e resposta 0x664; sessão C0 | Não transferir automaticamente procedimentos UDS de NAC/RCC |
 | Identificação histórica | FE termina em 931037; variante E3_V3 no mapa e na comparação com o Diagbox | Não escolher perfil apenas pelo modelo do veículo |
-| B1 | 180 bytes; 292 campos não reservados no mapa convertido | Campo documentado não equivale a função validada no firmware |
+| B1 | 180 bytes; 292 campos principais e 20 alternativos na versão 0.6.1.3 | Campo documentado não equivale a função validada no firmware |
 | Escrita de configuração | 3B B1; confirmação 7B B1 e releitura 21 B1 | Resultado visual e persistência precisam de teste próprio |
 | B0 | VIN em 17 bytes ASCII na leitura histórica | O aplicativo não implementa escrita de VIN |
 | B2 | A leitura histórica recebeu 7F2112 | Isso não prova ausência da zona em todas as variantes |
 | Temas | AMBIANCE_DEFAULT_000 é um campo de 3 bits; MENU_AMBIANCE é outro conjunto | Atribuição de nomes Red/Blue a códigos não foi validada |
-| Cruzamento NAC | 258 correspondências por nome, 29 por posição e 5 sem correspondência | As descrições transferidas são hipóteses; não formam um mapa de escrita AIO |
+| Cruzamento NAC | 276 correspondências por nome, 31 por posição e 5 sem correspondência na 0.6.1.3 | As descrições transferidas são hipóteses; não formam um mapa de escrita AIO |
 | Calibração .cal | Registros S-record com endereços próprios | Endereço CAL não é ID de zona B1 nem substituto de backup |
 | Comunicação | Diagbox observado alterna 1081/C0; a 0.6 não faz esse retorno explícito | Não está demonstrado que essa diferença explique sozinha a dependência do Diagbox |
 | Firmware | Inventário e tentativas de descriptografia preservados | Produzir bytes não comprova descriptografia válida |

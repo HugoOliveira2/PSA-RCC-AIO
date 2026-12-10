@@ -1,0 +1,33 @@
+REANALISE DA REDE ATUAL — PLAFON — 02/12/2026
+
+Usuario confirmou visualmente acender e apagar pelo botao do teto nas
+etapas PLAFON_MANUAL_LIGAR/DESLIGAR do log20261202-113406-231.
+Usuario quer priorizar investigar o sinal na rede atual, sem depender
+de motor rodando nem de acrescentar captacao eletrica do plafon.
+
+ANALISE ADICIONAL EXECUTADA
+Comparados TODOS os IDs recebidos, nao somente campos de mapas conhecidos.
+Janelas Arduino:107500..110800ms (antes),111500..114700ms (plafon ligado),
+115300..116800ms (plafon desligado). Marcas de operador sao aproximadas.
+Nenhum ID exclusivo apareceu nessas janelas. Diferencas de payload
+dominante ficaram em E6,10B,120,236.120 alterna7C/BC/FC em ciclo de1s,
+inclusive antes e depois do plafon;236 tem contador progressivo.
+Nenhum bit com mais de80% de separacao apresentou OFF->ON->OFF ou o
+inverso entre as tres janelas. Isso e uma busca limitada ao log/janelas;
+nao prova que nao exista sinal de cortesia nessa rede ou outro formato.
+Nao usar variacao de tensao/carga/checksum como estado logico da luz.
+
+ENSAIO NECESSARIO PARA SEPARAR AS HIPOTESES
+Novo perfil Cortesia do gravador: ignicao e motor desligados, quatro
+ciclos manuais ON/OFF de5..10s e dois ciclos automaticos com plafon em
+posicao AUTO/PORTAS, incluindo destravar, abrir/fechar e observar apagamento.
+Acionamento pelo botao e acionamento automatico sao ensaios diferentes:
+o primeiro pode nao expor o mesmo estado ou caminho de comando da BSI.
+Continuar capturando todos os IDs, sem filtros de hardware/sem transmitir.
+Nenhuma mudanca de ligacao CAN ou firmware necessaria para esse ensaio.
+
+CRITERIO DE CONFIRMACAO
+Campo candidato deve acompanhar varias mudancas reais, incluindo
+reversao ON/OFF, sem depender de simples contador ou tempo decorrido.
+Uma correlacao unica ou o estado de um painel nao basta para controlar
+a luz. Permanecem desconhecidos ID, posicao e codificacao de cortesia.

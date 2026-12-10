@@ -1,5 +1,7 @@
 # Meu módulo CAN de climatização para o C4 Lounge
 
+**Registro histórico.** A versão atual é a [6.2.2](../../firmware/modulo_c4_final_assist_622/LEIA-ME.txt). Veja o [resumo de 10/12/2026](../resumo-2026-12-10.md) para iluminação e recuperação CAN.
+
 Atualizei este registro em **03/11/2026**. Montei o módulo para usar a RCC AIO com a fachada Cactus e recuperar o ajuste da temperatura do passageiro e o desembaçador traseiro. Na versão híbrida também mantive o acesso ao AIO Assist pela tomada de diagnóstico.
 
 **Confirmei o funcionamento da versão híbrida 3.2 no carro.** Essa confirmação é da minha montagem; não equivale a uma validação de todas as revisões de central, fachada e BSI. Ainda não registrei um ensaio prolongado de temperatura, imunidade a surtos ou compatibilidade eletromagnética.

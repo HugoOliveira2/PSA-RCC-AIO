@@ -1,0 +1,77 @@
+AIO ASSIST 0.6.1.3 — CRUZAMENTO AIO x NAC COMPLETO
+04/12/2026 — baseada na0.6.1.2, familia estavel0.6.1.
+
+ABRIR
+Extraia o pacote e execute AIO-Assist-0.6.1.3.exe.
+O firmware do Arduino e a ligacao sao os mesmos da0.6.1.2.
+Os identificadores originais dos parametros foram mantidos, como na0.6.1.
+
+CRUZAMENTO ATUALIZADO
+Abra a consulta da configuracao AIO e o botao Cruzamento AIO x NAC.
+Tambem pode usar AIO-Consulta-Offline-0.6.1.3.exe com um JSON salvo.
+O cruzamento agora inclui os312 campos:292 principais e20 alternativos.
+-276 vinculos por nome (258 anteriores e18 novos).
+-31 candidatos por posicao (29 anteriores e2 novos).
+-5 campos do mapa principal continuam sem correspondente.
+
+Os20 novos campos tem candidato; coincidencia de nome ou posicao nao
+comprova o mesmo comportamento em toda central. Os dois novos candidatos
+por posicao sao MIRRORLINK_FUNCTION e TRAFFIC_DATA_DISPLAY, cujos nomes
+NAC sao diferentes. A tela os identifica como candidatos.
+
+FILTROS E DETALHES
+- Todos:312 campos.
+- Alternativos B1:20 campos adicionais.
+- Com teste no veiculo:ODS_TYPE_000, unico relato registrado nesta versao.
+- Demais filtros por tipo de vinculo e busca continuam disponiveis.
+A coluna Origem AIO distingue o mapa principal da interpretacao alternativa.
+Os detalhes mostram zona, bits, nome NAC, fonte e opcoes normalizadas.
+A selecao da grade atualiza os detalhes pelo campo realmente selecionado.
+
+ODS_TYPE_000
+AIO B1:byte76,bits4..3.
+NAC:zona2108,byte9,bits4..3. Os enderecos dos dois sistemas sao diferentes.
+No nac.json, a mascara18 e normalizada para codigos brutos:
+0=Rear;1=Front / Rear;2=Front + Side / Rear + Side.
+O codigo3 nao tem rotulo nessa tabela.
+
+TESTE RELATADO PELO USUARIO EM04/12/2026
+ODS_TYPE_000=1 fez as barras dianteiras aparecerem na AIO instalada no
+C4 Lounge do usuario, com PARKING_ASSISTANCE=1.
+Esse resultado foi registrado com valor, data, escopo e origem do relato.
+Ele nao confirma os outros codigos nem outras centrais.
+Se o JSON aberto tiver outro valor, a tela mostra essa diferenca; o relato
+nao altera os bytes nem transforma uma leitura antiga em leitura atual.
+
+EDICAO B1
+A edicao experimental dos20 alternativos continua no editor B1, incluindo
+ODS_TYPE_000 e OBSTACLE_DETECTION. O cruzamento NAC apenas consulta.
+Os mapas de gravacao, limites, importacao do backup, revisao, envio e
+releitura da0.6.1.2 foram preservados. A comunicacao serial foi comparada
+com a versao anterior pelo empacotador.
+O resultado conhecido do ODS aparece no cruzamento; o editor conserva os
+valores brutos e os rotulos da fonte original AIO.
+
+FONTES
+references/aio-nac-cross.json:cruzamento completo com312 entradas.
+Fontes base:prototux/PSA-RE e nac.json de ludwig-v, nas copias locais
+identificadas por SHA256 no mapa. Os292 vinculos anteriores foram preservados.
+Nenhum parametro reservado foi acrescentado por suposicao.
+NAC AMBIANCE_CURRENT segue sem equivalente confirmado no mapa AIO.
+
+VERIFICACAO
+1510 verificacoes locais/simuladas passaram. Incluem os testes da0.6.1.2,
+os20 novos campos do cruzamento, normalizacao das mascaras ODS, filtros,
+busca, detalhes, escopo do relato e preservacao dos dados da leitura.
+Nenhuma porta COM foi aberta e nenhuma configuracao do carro foi alterada
+durante a preparacao ou validacao do aplicativo.
+As previas usam o JSON historico incluido, cujo ODS ainda e0; isso nao e
+uma leitura atual nem uma mudanca na configuracao do carro.
+
+ARQUIVOS
+AIO-Assist-0.6.1.3.exe e AIO-Consulta-Offline-0.6.1.3.exe.
+source:fontes, testes e build.ps1.
+references e map-source:mapas, fontes e licencas.
+preview-cruzamento-alternativos.png e preview-cruzamento-ods.png.
+preview-alternativos.png e preview-ac.png:editor com nomes originais.
+test-results-0.6.1.3.txt, release.json e SHA256SUMS.txt.

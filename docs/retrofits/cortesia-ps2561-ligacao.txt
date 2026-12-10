@@ -1,0 +1,65 @@
+ENTRADA DE CORTESIA — PS2561-1 / ARDUINO UNO — 02/12/2026
+Montagem selecionada: sem capacitor, resistor e diodo antiparalelo.
+Esquema de prototipo ainda nao validado fisicamente no veiculo.
+
+COMPONENTES
+1 optoacoplador PS2561-1 de quatro pinos (NEC/Renesas).
+R1: 2,7kohms,1/2W.
+D1: 1N4148.
+Arduino Uno com D3 livre e pull-up interno habilitado.
+Conferir numero completo e marca de pino1 no componente real.
+
+ENTRADA — EM PARALELO COM A LAMPADA ORIGINAL
+Positivo PWM de12V medido na lampada -> R1 -> pino1 doPS2561 (anodo).
+Pino2 doPS2561 (catodo) -> retorno medido da lampada.
+D1 entre pinos1 e2, EM ANTIPARALELO ao LED interno:
+  terminal com faixa (catodo deD1) -> pino1;
+  terminal sem faixa (anodo deD1) -> pino2.
+O diodo nao fica em serie com o resistor. R1 e obrigatorio.
+Nao cortar a lampada original; nao alimentar este ramo de bateria
+permanente, pois ele deve receber somente o sinal PWM da cortesia.
+
+SAIDA — SOMENTE BAIXA TENSAO DO ARDUINO
+Pino4 doPS2561 = coletor -> D3 doUno.
+Pino3 doPS2561 = emissor -> GND doUno.
+A saida agora e um transistor NPN, TEM polaridade e nao pode ser
+tratada como o contato bidirecional doCPC1017N anterior.
+Nao precisa de capacitor, resistor de pull-up externo ou fio externo
+de5V para esta versao; habilitar o pull-up interno por software.
+Os12V nao se conectam aD3,5V ouGND pela saida do optoacoplador.
+Nao acrescentar ponte entre retorno da lampada eGND doUno por causa
+deste sensor. Outros retornos da montagemCAN podem ja ser comuns;
+isso nao assegura isolamento galvanico de todo o conjunto.
+
+CONFIGURACAO NO FIRMWARE
+  const uint8_t CORTESIA_PIN = 3;
+  pinMode(CORTESIA_PIN, INPUT_PULLUP);
+  bool pulsoDetectado = digitalRead(CORTESIA_PIN) == LOW;
+
+LOW significa pulso reconhecido pelo opto; HIGH pode ser apenas o
+intervalo entre pulsos. O firmware precisa qualificar a ausencia de
+pulsos antes de considerar cortesia desligada. Esse tempo sera ajustado
+no sinal real; uma unica leituraHIGH nao e estado definitivo da luz.
+Os fades de2s dos LEDs serao gerados noArduino, nao no circuito acima.
+D5 permanece reservado para comando do estagioMOSFET das luminarias.
+Nenhum firmware doArduino foi alterado nesta entrega.
+
+CALCULO BASICO
+Assumindo quedaLED1,4V:12V ->3,93mA;14,4V ->4,81mA;16V ->5,41mA.
+Dissipacao DC deR1 em16V:aproximadamente0,079W.
+NoPWM a corrente media depende do duty; a resposta depende tambem de
+CTR,temperatura,carga do coletor e saturacao. Tempos tipicos do datasheet
+nao garantem o desempenho exato desta montagem com pull-up interno.
+
+VALIDACAO
+Pinagem conferida no datasheetPS2561-1:1anodo,2catodo,3emissor,4coletor.
+Diagrama renderizado e revisado visualmente. Nao houve teste eletrico.
+Primeiro testar com fonte limitada em corrente e12Vcontinuos na entrada:
+D3 deve ficarHIGH sem sinal eLOW com sinal. Depois conferir noPWM real.
+Ligar o ramo sem alterar o funcionamento original da cortesia.
+D1 protege a tensao reversa do LED; a montagem nao contem protecao
+completa contra surtos automotivos nem foi qualificada em ensaiosISO/EMC.
+
+FONTE PRIMARIA
+Renesas PS2561-1/PS2561L-1/PS2561L1-1/PS2561L2-1, datasheet Rev2.00:
+https://www.renesas.com/en/document/dst/ps2561-1-ps2561l-1-ps2561l1-1-ps2561l2-1-datasheet

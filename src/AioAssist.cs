@@ -16,7 +16,7 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
 [assembly: AssemblyTitle("AIO Assist Diagnostico")]
-[assembly: AssemblyVersion("0.6.1.0")]
+[assembly: AssemblyVersion("0.6.1.3")]
 
 namespace AioAssist
 {
@@ -346,7 +346,7 @@ namespace AioAssist
         private string portName = "";
         public MainForm(bool discoverPorts)
         {
-            Text = "AIO Assist 0.6.1 | Diagnóstico e parâmetros KWP";
+            Text = "AIO Assist 0.6.1.3 | Diagnóstico e parâmetros KWP";
             Size = new Size(1100, 800); MinimumSize = new Size(860, 650);
             Font = new Font("Segoe UI", 10); AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White; StartPosition = FormStartPosition.CenterScreen;
@@ -546,7 +546,7 @@ namespace AioAssist
         public static string MakeExport(string port, ZoneResult[] zones, string[] transcript, DateTimeOffset timestamp)
         {
             return new JavaScriptSerializer().Serialize(new {
-                schema = "aio-assist-diagnostic-v1", applicationVersion = "0.6.1", capturedAt = timestamp.ToString("o"),
+                schema = "aio-assist-diagnostic-v1", applicationVersion = "0.6.1.3", capturedAt = timestamp.ToString("o"),
                 port = port, protocol = "KWP C0", completeBackup = false, cameraMappingValidated = false,
                 zones = zones, log = transcript
             });
@@ -628,7 +628,7 @@ namespace AioAssist
                 bool blocked = false; try { Protocol.ValidateCommand(cmd); } catch (InvalidOperationException) { blocked = true; }
                 Check(blocked, "bloqueio de " + cmd);
             }
-            foreach (string response in new[] { "61B001", "61B0564637303030303030303030303030303", "61B0GG" })
+            foreach (string response in new[] { "61B001", "61B03842434E4435475655464735313438333", "61B0GG" })
             {
                 bool rejected = false;
                 try { rejected = Protocol.ParseZone("B0", response).Status != "Lida"; } catch (FormatException) { rejected = true; }
@@ -686,6 +686,8 @@ namespace AioAssist
             count += await AioParameterTests.Run();
             count += AioOfflineViewTests.Run();
             count += AioCrossTests.Run();
+            count += AioParameterCategoryTests.Run();
+            count += await AioAlternativeTests.Run();
             return "PASS: " + count + " verificações. Transporte simulado e arquivos locais; nenhuma porta serial aberta.\r\n";
         }
     }
@@ -713,10 +715,13 @@ namespace AioAssist
                 catch (Exception ex) { File.WriteAllText(args[1], "FAIL: " + ex, Encoding.UTF8); return 1; }
             }
             Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false);
-            if (args.Length == 3 && args[0] == "--snapshot-cross")
+            if (args.Length == 3 && (args[0] == "--snapshot-cross" || args[0] == "--snapshot-cross-alternatives" || args[0] == "--snapshot-cross-ods"))
             {
                 using (var form = new AioCrossView(OfflineData.Load(args[1])))
                 {
+                    if (args[0] == "--snapshot-cross-alternatives") form.ShowAlternatives();
+                    if (args[0] == "--snapshot-cross-ods") form.ShowVehicleTests();
+                    form.ShowInTaskbar = false; form.Opacity = 0; form.Show(); Application.DoEvents();
                     PrepareSnapshot(form);
                     using (var bitmap = new Bitmap(form.Width, form.Height))
                     { form.DrawToBitmap(bitmap, new Rectangle(Point.Empty, form.Size)); bitmap.Save(args[2]); }
@@ -743,6 +748,18 @@ namespace AioAssist
                     form.LoadFile(args[1], false); form.LoadFile(args[2], true); PrepareSnapshot(form);
                     using (var bitmap = new Bitmap(form.Width, form.Height))
                     { form.DrawToBitmap(bitmap, new Rectangle(Point.Empty, form.Size)); bitmap.Save(args[3]); }
+                }
+                return 0;
+            }
+            if (args.Length == 3 && (args[0] == "--snapshot-ac" || args[0] == "--snapshot-alternatives"))
+            {
+                using (var form = new AioParameterForm(null, s => { }))
+                {
+                    form.LoadDemo(OfflineData.Load(args[1]));
+                    if (args[0] == "--snapshot-ac") form.ShowAirConditioning(); else form.ShowAlternatives();
+                    form.ShowInTaskbar = false; form.Opacity = 0; form.Show(); Application.DoEvents(); PrepareSnapshot(form);
+                    using (var bitmap = new Bitmap(form.Width, form.Height))
+                    { form.DrawToBitmap(bitmap, new Rectangle(Point.Empty, form.Size)); bitmap.Save(args[2]); }
                 }
                 return 0;
             }

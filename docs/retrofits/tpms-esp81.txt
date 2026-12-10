@@ -1,0 +1,53 @@
+VERIFICAÇÃO DE SUPORTE DSG INDIRETO — 04/12/2026
+
+IDENTIFICAÇÃO LIDA DA IMAGEM DO USUÁRIO
+Bosch ESP81; material9801814180; complemento9801814880.
+Software9691677280, versão11, diagnósticoB; fabricação13/09/2012.
+
+FONTES LOCAIS CONSULTADAS (SEM ACESSO AO VEÍCULO)
+.diagbox-analysis/DSD.FDB
+.diagbox-analysis/menu-bsi-20261202/GPC.FDB (base9.91)
+.diagbox-analysis/comparacao-968-991/GPC968.FDB (base9.68)
+
+RESULTADOS
+GPC9.91 contém ABRASR_ESP81_116_B75C.xml e ABRASR_ESP90_474_B75C.xml.
+Na telecodificação do ESP90 aparece CFG_000_FREIN_UDS_UCPR_DSG.
+O mesmo parâmetro foi encontrado no GPC9.68 para ESP90_B75C.
+Não foi encontrado equivalente nas consultas de telecodificação ESP81_B75C.
+Na tela MESUREPARAMETRES do ESP81 aparece CFG_____CONFIG_TYPE_PNEU;
+isso é informação de tipo de pneu, não confirmação de monitoramento indireto.
+
+NaDSD, foram consultadas as onze variantesESP81_B75C/B754C, ECUVEID27933..27943
+(arquivosESP81_V9.xml/ESP81_V11.xml). Nos parâmetros ligados aos serviços
+dessas variantes não apareceram nomesDSG/GONFL nem nomes longos de subcalibragem;
+também não foram encontrados serviços comDSG/GONFL/INIT no nome.
+Há parâmetros de configuração de motor, transmissão, carroceria, tipo de pneu
+e arquitetura. A lista de arquitetura consultada não traz descrições legíveis
+que confirmem uma função indireta; valores hexadecimais não foram interpretados
+como prova de suporte.
+
+Como comparação, nas variantesESP90_B75C_V1/V2/V3, ECUVEID8567..8569,
+foram encontrados, entre outros:
+CFG_000_FREIN_UDS_UCPR_DSG
+MP_PRESENCE_FONCTION_DSGI
+MP_ETAT_FONCTIONNEMENT_DSG
+MP_ETAT_GENERAL_DSG
+MP_POURCENTAGE_NIVEAU_DETECTION_DSG
+MP_DETERMINATION_INCOMPATIBILITE_PNEU_DSGI
+MP_DISTANCE_DEPUIS_DERNIERE_RAZ_DSG
+
+CONCLUSÃO E LIMITES
+Os dados consultados não confirmam DSG indireto para oESP81 apresentado.
+A comparação aponta que a função é disponibilizada nas definiçõesESP90,
+sem equivalente identificado noESP81 doC4L. Isso desfavorece a hipótese
+de habilitar somente naBSI e obter um sistema funcional nesseESP81.
+É uma inferência de definições de diagnóstico, não prova de impossibilidade
+de todoESP81 nem análise do firmware específico9691677280/11.
+Não foi obtida correspondência documental conclusiva para essa referência
+exata de hardware/software. Não se recomenda concluir suporte a partir
+da opção genérica naBSI ou aplicar valores/firmware deESP90 noESP81.
+Não houve leitura/gravação no carro, mudança naBSI, noESP ou noArduino.
+
+FONTE EXTERNA PRIMÁRIA PARA O PRINCÍPIO DO SISTEMA
+BoschTPA FAQ: sistemas indiretos detectam perda de pressão usando ABS/ESP.
+https://www.downloads.bosch-automotive.com/fileadmin/user_upload/Medialibrary/TPA/NEU_TPA_FAQ_EN.pdf

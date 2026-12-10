@@ -1,0 +1,81 @@
+AIO ASSIST 0.6.1.2 — CAMPOS ALTERNATIVOS B1 EDITAVEIS
+04/12/2026 — baseada na versao0.6.1.1, familia estavel0.6.1.
+
+ABRIR
+Execute AIO-Assist-0.6.1.2.exe. Esta atualizacao e do aplicativo Windows.
+Use o mesmo firmware do Arduino compativel com AIO Assist2.0 e a mesma ligacao.
+Nao e necessario gravar um novo firmware no Arduino para esta versao do app.
+
+NOVOS CAMPOS
+No editor Parametros AIO B1, selecione Categoria: Alternativos B1.
+A categoria mostra20 campos adicionais, incluidos tambem em Todos (312 campos).
+Todos os20 permitem preparar edicao. Linhas alternativas tem identificacao
+no nome e fundo azul; propostas preparadas ficam amarelas.
+A categoria Ar-condicionado continua reunindo os25 campos anteriores.
+O editor mostra os identificadores originais, como na0.6.1, sem substituir
+nomes de parametros por traducoes. As descricoes e opcoes originais do mapa
+continuam nos detalhes. A interface do aplicativo permanece em portugues.
+
+Para investigar o estacionamento:
+- ODS_TYPE_000: byte76, bits4..3, codigos brutos0..3.
+  O significado de cada codigo NAO esta documentado na fonte utilizada.
+- OBSTACLE_DETECTION: byte81, bit4;0=funcao ausente,1=funcao presente
+  segundo a interpretacao alternativa do mapa. O efeito na sua AIO ainda
+  precisa ser testado. Isso nao e uma confirmacao de que habilita as barras.
+Bytes comecam em1. As descricoes nao comprovam aplicabilidade a toda AIO.
+Em campos alternativos, os codigos brutos dentro da largura do campo podem
+ser preparados, inclusive quando nao tem rotulo na tabela da fonte. Isso
+tambem permite restaurar um codigo original nao descrito no mapa.
+
+Os20 campos vieram da leitura alternativa do mesmo B1.yml do projeto
+prototux/PSA-RE. O mapa principal de292 campos permanece como referencia.
+Lista completa, posicoes, tipos e opcoes: references/aio-b1-alternatives.json.
+
+TESTAR E REVERTER
+1. Conecte normalmente e leia a AIO pelo editor B1.
+2. Selecione Alternativos B1 e localize o campo desejado pela busca.
+3. Prepare uma alteracao por vez para distinguir o efeito observado.
+4. Revise a proposta. A tela mostra os bytes modificados e outras leituras
+   de parametros que mudarem nos mesmos bits, se houver.
+5. O fluxo existente salva o B1 ORIGINAL antes da gravacao, envia o bloco
+   completo uma vez e confere os180 bytes na releitura.
+6. Para voltar, faca uma nova leitura ao vivo e use Importar valores de JSON
+   com o backup original do mesmo VIN e FE. Os campos alternativos tambem
+   sao importados para revisao; bits sem mapeamento nao sao importados.
+7. Revise e grave o retorno. Confirme o funcionamento na central.
+
+Um JSON aberto offline permite preparar valores, mas a gravacao exige
+leitura ao vivo na sessao atual. Arquivos de backup nao sao firmware da AIO.
+Alteracoes contraditorias nos mesmos bits sao recusadas antes de gravar.
+Reenvio manual e tratamento de falha/incerteza seguem o fluxo da0.6.1.1.
+
+CONSULTA OFFLINE
+Execute AIO-Consulta-Offline-0.6.1.2.exe e selecione Alternativos B1 ou Todos.
+Os campos adicionais aparecem na comparacao e na exportacao CSV, com sua
+origem identificada. A consulta offline nao comunica com o carro.
+O cruzamento AIO x NAC continua cobrindo os292 campos do mapa principal;
+nao foram inventados correspondentes NAC para os novos campos.
+
+OUTRA CORRECAO
+A selecao da grade agora atualiza detalhes, tipo e limites pelo campo
+efetivamente selecionado, evitando exibir os controles da linha anterior.
+
+VERIFICACAO
+1464 verificacoes locais/simuladas passaram, incluindo:
+- campos, limites e preservacao dos bits vizinhos de ODS/OBSTACLE;
+- conflitos de sobreposicao, inclusive em ordem inversa;
+- proposta, backup, gravacao unica e releitura em transporte simulado;
+- retorno aos valores do backup, incluindo os alternativos;
+- edicao pela tela, troca de categoria e bloqueio de gravacao offline;
+- verificacoes anteriores de transporte, climatizacao e consulta offline.
+Nenhuma porta COM foi aberta e nenhuma configuracao do carro foi alterada.
+A comunicacao serial/sessao foi comparada com a0.6.1.1 pelo empacotador.
+
+ARQUIVOS
+AIO-Assist-0.6.1.2.exe: aplicativo principal.
+AIO-Consulta-Offline-0.6.1.2.exe: consulta offline.
+source: fontes e testes; build.ps1 compila com.NET Framework do Windows.
+references e map-source: mapas, fonte e licencas.
+preview-alternativos.png e preview-ac.png: previas locais das telas.
+release.json e SHA256SUMS.txt: versao e integridade do pacote.
+test-results-0.6.1.2.txt: resultado da suite local.

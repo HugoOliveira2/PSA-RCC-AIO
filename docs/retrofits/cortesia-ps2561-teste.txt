@@ -1,0 +1,48 @@
+PS2561 / D3 — RESULTADO DO TESTE FISICO INFORMADO — 02/12/2026
+Fonte:20261202-150244-637-ps2561.log.
+Circuito selecionado:PS2561,resistor2k7,1N4148 antiparalelo,sem capacitor,
+D3 INPUT_PULLUP. O usuario informou montagem concluida e GND compartilhado.
+
+OBSERVACOES
+Inicio ate7020ms:HIGH,0%LOW,presenca0,nenhuma borda.
+8021ms:inicio de pulsos,presenca1,duty4%;9022ms:duty70,2%.
+10023..42024ms:LOW continuo,100%LOW,presenca1.
+43024..46027ms:retorno a PWM,duty97,1->61,9->24,5->12,3%.
+47028ms:HIGH,0%,presenca0. MarcaLUZ_REAL_APAGOU47101ms.
+Novo acendimento:52028ms/duty0,6% com4pulsos;53029ms59%;54030ms100%.
+Segundo apagamento:59031ms73,5%;60032ms29,8%;61033ms16%;
+62034ms1,2% mas ultimos pulsos ja fora da janela de300ms,presenca0;
+63035ms em diante0% e presenca0.
+
+FREQUENCIA
+Trechos de pulsos consecutivos:aproximadamente74,5..75,9Hz na saida
+do opto (periodo aproximadamente13ms). Nao e medida direta nos12V da BSI.
+0Hz comLOW continuo e normal, pois nao ha bordas para calcular frequencia.
+Valores0,848/0,652/1,983Hz nos primeiros grupos apos pausa incluem o
+intervalo longo desde a ultima queda; nao indicam mudanca da portadora.
+LOW_max33808676us representa um periodo continuo aceso de~33,8s,
+nao um erro de pulso ou frequencia doPWM.
+
+DETECCAO DE PRESENCA
+A tolerancia experimental de300ms manteve a indicacao durante os pulsos
+de fade e a retirou apos cessar atividade. Dezenas de periodosPWM cabem
+nessa tolerancia. Nao ha necessidade demonstrada de capacitor neste teste.
+A marca humana da segunda luz apagada foi feita enquanto ainda havia
+PWM registrado; o fim eletrico deve usar a entrada, nao essa marca.
+
+CONCLUSAO LIMITADA
+Entrada digital apta a seguir para ensaio de controle; dois ciclos
+nao qualificam toda a instalacao para pulsos de diagnostico, repouso
+prolongado, temperatura e transientes. Nao houve teste do MOSFET/carga.
+Rampa2s sera gerada pelo Arduino a partir da presenca detectada, podendo
+comecar antes da lampada original atingir brilho total.
+O desligamento da nossa rampa comeca apos os ultimos pulsos mais o
+tempo de confirmacao de ausencia, nao necessariamente ao inicio do
+fade da BSI. Para antecipar seria necessario outro criterio, nao pedido.
+
+PROXIMO PASSO
+Integrar a entradaD3 com deteccao nao bloqueante e rampa2s emD5, usando
+um estagio de potencia MOSFET apropriado. Antes de definir a ligacao
+de potencia, confirmar modelo do MOSFET e tipo/corrente das luminarias.
+Nao conectar luminarias12V diretamente ao D5.
+Firmware e esquema nao foram alterados nesta analise.

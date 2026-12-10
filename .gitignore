@@ -13,3 +13,5 @@ test-results-public.txt
 *.obj
 *.o
 *.elf
+
+/firmware/.host-tests/

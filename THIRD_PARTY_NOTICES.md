@@ -31,3 +31,5 @@ Organização da investigação, cliente AIO Assist, consulta offline, conversã
 Nos relatórios de Diagbox/SEDRE/DocBackup, descrevi minha pesquisa local. Não redistribuí bases, logs pessoais completos, desenhos proprietários, instaladores ou firmware da central. Os `.hex` em `firmware/bin/` são do módulo Arduino que montei, com fontes correspondentes incluídos; não são firmware Continental. Publiquei somente transições CAN selecionadas de clima e hashes dos logs de origem. Referências a arquivos locais nos relatórios históricos indicam evidências da pesquisa, não arquivos presentes no pacote.
 
 Agradecimentos a Ludwig V / VLud, Bagou91, prototux, dragouf, pepelxl e colaboradores dos projetos. Nenhum crédito implica endosso desta ferramenta.
+
+Atualização de 10/12/2026: inclui o mapa alternativo B1, o cruzamento com 312 entradas e o módulo Uno 6.2.2, preservando as atribuições acima. A cópia local do driver da 6.2.2 também corrige a normalização dos bits reservados de máscara; a licença MIT permanece em `firmware/modulo_c4_final_assist_622/src/mcp2515_local/LICENSE.md`.

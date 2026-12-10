@@ -1,2 +1,3 @@
 @echo off
-start "" "%~dp0src\AIO-Assist-0.6.1.exe"
+cd /d "%~dp0"
+start "" "src\AIO-Assist-0.6.1.3.exe"

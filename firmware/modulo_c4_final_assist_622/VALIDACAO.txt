@@ -1,0 +1,97 @@
+C4 FINAL6.2.2 — VALIDAÇÃO LOCAL04/12/2026
+
+Compilação ArduinoIDE1.8.x: arduino:avr:uno, cristalMCP8MHz, CS9,
+CAN125k, SPI1MHz. Flash25180/32256; SRAM global1744/2048;304bytes para
+pilha, locais e interrupções. Não foi medida a pilha máxima em execução.
+
+PASSARAM OS24 CENÁRIOS HOST
+integration: passageiro, AC MAX/retorno, desembaciador/indicador, menu
+contínuo por70s e preservação de campos/DLC; serial silenciosa por padrão.
+levels: códigos0..6, MIN apaga, ON/OFF ignorado, inválidos rejeitados,
+cortesia prioritária, EEPROM separada e260 sem substituir a preferência.
+standalone: cortesia sem CAN/base, rampa2s e sinal pulsado75Hz.
+diagnostic: protocolo2.0, sessão e desbloqueio simulados, leituras eB1
+de180bytes, resposta simulada real, timeout isolado do transporteTXB1.
+filters:132/2048IDs standard admitidos; todos os11IDs necessários, inclusive664.
+shutdown: fim de ignição, retomada, interrupção por overflow e cortesia local.
+quiet: monitor explícito e silêncio ao iniciar AIO Assist.
+transport: resposta256bytes, UART bloqueada, limites e sequência ISO-TP.
+wrap: operação atravessa rollover32bits de millis.
+startup: inicia emF6=2 sem transmitir, passa para1 e entra automaticamente;
+sequência1->0->2->1 não grava EEPROM nem perde temperatura emRAM.
+bootfailure: MCP indisponível desde setup e recuperação sem novo setup.
+recover: overflow ativo, nova inicialização e retomada; preserva níveis e
+temperatura; próximos toques de temperatura funcionam e prioridades retornam.
+fresh: recuperação sem tráfego não transmite; espera partida e fontes novas.
+silentreset: perda de configuração do MCP detectada e recuperada.
+interruptedwrite: escritaB1 interrompida não é reenviada; reconexão explícita.
+persistent: falha repetida amplia intervalo até30s; volta após estabilizar.
+sleeping: ignição desligada e rede silenciosa não geram transmissões ou
+resets repetidos com controlador saudável; novo ciclo retorna ao controle.
+txstall: timeoutTX0 interrompe e recupera o controle.
+eepromfailure: falha de verificação do clima retida sem repetir gravação
+ou reinicialização do MCP; cortesia continua disponível.
+recoverywrap: recuperação de overflow atravessa o rollover32bits.
+
+lowcurve: saídas0/1/2/4/12/24/48, cortesia255 e retorno aoMAX ambiente48.
+rapid:20 pedidos em fila,90 mudanças rápidas, últimoMIN/MAX e inválidos
+posteriores; todo pedido válido entregue ao software é aplicado.
+trace: UART bloqueada e fila de eventos cheia preservam o controle;
+retomada drena fila e início do AIO Assist silencia o rastreio.
+feedback: resposta260 ao novo nível sem outro260 daBSI; cópia antiga
+pendente é cancelada emTXB2, sem abortar os outros buffers.
+Este cenário falhou antes de permitir a resposta ao novo nível usando
+a última fonte260 ainda recente; passou após a correção.
+O mock CAN possui fila maior que os dois buffers físicos do MCP; não
+simula perdas elétricas nem prova recepção de todos os pedidos no carro.
+
+HISTÓRICO DA CORREÇÃO HERDADA DA6.2.1
+Antes da correção, o driver herdado da6.2 foi compilado com o simulador
+que força RXMnSIDL[4:2]=0. A primeira asserção reset()==ERROR_OK falhou
+(exit-1073740791), reproduzindo a interrupção da inicialização.
+Após normalizar os bytes de máscara, o mesmo teste passa.
+Testes adicionais: máscara estendida1FFFFFFF produzFF/E3/FF/FF;
+filtro estendido conserva EXIDE emSIDL=EB; corrupção de um bit real
+da máscara ou filtro continua retornando erro.
+O simulador anterior não implementava essa restrição do hardware;
+por isso os resultados antigos não detectaram a regressão.
+
+DRIVER REAL COM SPI SIMULADO
+Máscaras7BF/3CA, seis filtros, passagem de664 e132IDs. Prioridades e
+abortosTXB1/TXB2 preservamTXB0. Leitura de configuração detecta CNF alterado,
+modo inesperado e divergência entre modo solicitado e atual.
+Troca de modo e timeout foram verificados durante rollover de millis.
+As gravações dos filtros/máscaras agora exigem releitura correspondente.
+
+WATCHDOG
+Inspeção do ELF por avr-objdump confirmou desativação inicial antes de
+copiar/inicializar RAM, configuração WDTCSR=0x0F (~2s) no setup e instrução
+wdr ao final do loop. O mock host não simula o watchdog físico.
+Fonte Optiboot da IDE verificada: desabilita watchdog antes de appStart.
+Não foi lido/modificado o bootloader ou os fusíveis da placa do usuário.
+
+MONITOR
+Parser e leitura offline verificados com Windows PowerShell5.1, usando
+o log salvo da6.0 (90amostras). Mantém log bruto e tradução de rótulos; identificação6.2.2 testada.
+Consulta de status a cada5s; não solicita reset por DTR.
+Não foi aberta portaCOM, feito upload nem exercitado o motor/veículo.
+
+REPRODUZIR
+compilar.ps1 e testar.ps1 (ArduinoIDE1.8.x eMSVC). O teste host inclui
+o sketch pré-processado produzido pela compilação Uno.
+Os hashes da versão6.2.1 foram conferidos e permanecem inalterados.
+ArquivoHEX, release.json e SHA256SUMS.txt acompanham o pacote.
+
+LIMITES
+As simulações verificam o tratamento das condições injetadas, não provam
+que uma delas causou a ocorrência física nem reproduzem o arranque elétrico.
+Não foram medidos5V na partida, carga de CAN, pilha máxima ou repouso físico.
+Validar no carro a partida direta e a retomada sem computador conectado.
+
+ESCOPO6.2.2 CONFERIDO
+Após normalizar identificação/caminhos de versão, os arquivos de produção
+são idênticos aos da6.2.1, exceto a tabela de duty emconfiguracao.h.
+Todos os arquivos do driverlocal foram comparados porSHA256 e coincidem.
+Os testes existentes foram atualizados para os três valores de saída;
+não foram acrescentados novos testes para este ajuste da tabela.
+6.2.1 confirmada funcionando pelo usuário; nova escala6.2.2 aguarda teste físico.

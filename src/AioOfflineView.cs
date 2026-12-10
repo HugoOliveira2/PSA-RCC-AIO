@@ -24,18 +24,20 @@ namespace AioAssist
         }
         public string Name(AioField f)
         {
+            if (f.Alternative) return f.Description == f.Name ? f.Name + " [alternativo]" : f.Description + " [alternativo]";
             if (fields.ContainsKey(f.Name)) return Convert.ToString(fields[f.Name]);
             if (f.Name.StartsWith("MENU_AMBIANCE_")) return "Opção de tema " + f.Name.Split('_')[2] + " no menu";
             return f.Description == f.Name ? "Identificador técnico — sem descrição na fonte" : f.Description + " (original)";
         }
         public string Value(AioField field, ulong raw)
         {
+            if (field.Alternative && field.Choices.Count == 0) return "Valor bruto — significado não documentado no mapa alternativo";
             if (field.Choices.ContainsKey(raw))
             {
                 string original = field.Choices[raw];
                 if (values.ContainsKey(original)) return Convert.ToString(values[original]);
                 if (original == "Ativado / presente" || original == "Desativado / ausente") return original;
-                return original + " (original)";
+                return original + (field.Alternative ? " (mapa alternativo)" : " (original)");
             }
             if (field.Name == "AMBIANCE_DEFAULT_000") return "Código de tema " + raw + " — nome visual não informado no mapa";
             if (field.Type == "bool" && raw <= 1) return raw == 0 ? "Desativado / ausente" : "Ativado / presente";
@@ -44,6 +46,7 @@ namespace AioAssist
         }
         public static string Category(AioField f)
         {
+            if (f.Alternative) return "Alternativos B1";
             string n = f.Name;
             if (n.Contains("AMBIANCE") || n.Contains("FAMILY") || n.Contains("MOOD")) return "Temas";
             if (n.Contains("AIR_") || n.Contains("CLIM") || n.Contains("TEMPERATURE") || n.Contains("PRECONDITION")) return "Climatização";
@@ -81,7 +84,7 @@ namespace AioAssist
             Rows.Clear(); ChangedBytes = 0; if (Current == null) return;
             var current = AioMap.Bytes(Current.Data["B1"]); var other = Reference == null ? null : AioMap.Bytes(Reference.Data["B1"]);
             if (other != null) ChangedBytes = current.Where((b, i) => b != other[i]).Count();
-            foreach (var f in Map.Fields)
+            foreach (var f in Map.AllFields)
             {
                 if (f.Width > 64) continue;
                 ulong raw = f.Read(current), reference = other == null ? 0 : f.Read(other);
@@ -95,9 +98,9 @@ namespace AioAssist
         public string Csv(IEnumerable<AioOfflineRow> rows)
         {
             var text = new StringBuilder();
-            text.AppendLine("Categoria;Parâmetro;Identificador;Bytes.bits;Valor na base;Significado;Outra leitura;Comparação");
+            text.AppendLine("Categoria;Parâmetro;Identificador;Bytes.bits;Valor na base;Significado;Outra leitura;Comparação;Origem do mapa");
             foreach (var row in rows)
-                text.AppendLine(string.Join(";", new[] { row.Category, row.Name, row.Field.Name, row.Field.Bits, row.Raw, row.Meaning, row.Reference, row.Difference }
+                text.AppendLine(string.Join(";", new[] { row.Category, row.Name, row.Field.Name, row.Field.Bits, row.Raw, row.Meaning, row.Reference, row.Difference, row.Field.Alternative ? "Alternativo — aplicação não validada" : "Principal" }
                     .Select(v => "\"" + v.Replace("\"", "\"\"") + "\"").ToArray()));
             return text.ToString();
         }
@@ -119,7 +122,7 @@ namespace AioAssist
             "TYPE_AIR_CONDITIONING_REGULATION", "CARPLAY_FUNCTION", "BLUETOOTH_FUNCTION", "GEOGRAPHIC_AREA_USE_RADIO" });
         public AioOfflineView(bool loadIncluded)
         {
-            Text = "AIO Assist 0.6.1 — Configuração offline traduzida"; Size = new Size(1270, 830); MinimumSize = new Size(1000, 700);
+            Text = "AIO Assist 0.6.1.3 — Configuração offline traduzida"; Size = new Size(1270, 830); MinimumSize = new Size(1000, 700);
             StartPosition = FormStartPosition.CenterParent; Font = new Font("Segoe UI", 10);
             var root = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(14), ColumnCount = 1, RowCount = 7 };
             foreach (int height in new[] { 43, 78, 42 }) root.RowStyles.Add(new RowStyle(SizeType.Absolute, height));
@@ -135,7 +138,7 @@ namespace AioAssist
             identity.Dock = DockStyle.Fill; identity.Text = "Abra um JSON para ver a configuração registrada. Esta tela não abre portas seriais."; root.Controls.Add(identity, 0, 1);
             var filters = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false };
             category.DropDownStyle = ComboBoxStyle.DropDownList; category.Width = 200;
-            category.Items.AddRange(new object[] { "Destaques", "Todos", "Temas", "Climatização", "Câmeras", "Conectividade", "Áudio", "Rádio", "Assistências", "Veículo e outros" });
+            category.Items.AddRange(new object[] { "Destaques", "Todos", "Temas", "Climatização", "Câmeras", "Conectividade", "Áudio", "Rádio", "Assistências", "Veículo e outros", "Alternativos B1" });
             category.SelectedIndex = 0; search.Width = 360;
             onlyChanges.Text = "Somente diferentes"; onlyChanges.AutoSize = true;
             filters.Controls.Add(category); filters.Controls.Add(new Label { Text = "Buscar:", AutoSize = true, Padding = new Padding(8, 4, 0, 0) }); filters.Controls.Add(search); filters.Controls.Add(onlyChanges); root.Controls.Add(filters, 0, 2);
@@ -150,7 +153,7 @@ namespace AioAssist
             open.Click += delegate { Choose(false); }; latest.Click += delegate { LoadIncluded(); }; reference.Click += delegate { Choose(true); };
             clearReference.Click += delegate { model.Reference = null; model.Rebuild(); onlyChanges.Checked = false; Populate(); };
             category.SelectedIndexChanged += delegate { Populate(); }; search.TextChanged += delegate { Populate(); }; onlyChanges.CheckedChanged += delegate { Populate(); };
-            grid.SelectionChanged += delegate { ShowDetail(); }; export.Click += delegate { Export(); };
+            grid.CurrentCellChanged += delegate { ShowDetail(); }; export.Click += delegate { Export(); };
             crossButton.Click += delegate {
                 if (model.Current == null) { MessageBox.Show(this, "Abra uma leitura AIO primeiro."); return; }
                 try { using (var viewer = new AioCrossView(model.Current)) viewer.ShowDialog(this); }
@@ -191,6 +194,7 @@ namespace AioAssist
             {
                 int i = grid.Rows.Add(row.Name, row.Raw, row.Meaning, row.Reference, row.Difference); grid.Rows[i].Tag = row;
                 if (row.Changed) grid.Rows[i].DefaultCellStyle.BackColor = Color.LightGoldenrodYellow;
+                else if (row.Field.Alternative) grid.Rows[i].DefaultCellStyle.BackColor = Color.AliceBlue;
             }
             grid.Columns[3].Visible = hasReference; grid.Columns[4].Visible = hasReference;
             if (hasData)
@@ -198,7 +202,7 @@ namespace AioAssist
                 identity.Text = "BASE: " + Path.GetFileName(model.Current.Name) + " | " + model.Current.Summary + Environment.NewLine +
                     "VIN: " + Protocol.Ascii(model.Current.Data["B0"]) + " | Variante: " + model.Identity(model.Current) + " | B1: 180 bytes";
                 if (hasReference) identity.Text += Environment.NewLine + "OUTRA LEITURA: " + Path.GetFileName(model.Reference.Name) + " | " + model.Reference.Summary;
-                summary.Text = shown.Count + " / " + model.Rows.Count + " parâmetros exibidos. " + (hasReference ? model.Rows.Count(r => r.Changed) + " parâmetros e " + model.ChangedBytes + " bytes diferentes no B1." : "Escolha Todos para ver os 292 parâmetros; use as categorias e a busca.");
+                summary.Text = shown.Count + " / " + model.Rows.Count + " campos exibidos (292 principais + 20 alternativos). " + (hasReference ? model.Rows.Count(r => r.Changed) + " leituras de campos e " + model.ChangedBytes + " bytes diferentes no B1." : "Escolha Alternativos B1 ou Todos; use as categorias e a busca.");
                 if (hasReference && (model.Current.Data["B0"] != model.Reference.Data["B0"] || model.Current.Data["FE"] != model.Reference.Data["FE"]))
                     summary.Text += "\nAtenção: VIN ou FE diferem; comparação entre identificações distintas.";
             }
@@ -212,6 +216,7 @@ namespace AioAssist
             detail.Text = row.Category + " | " + f.Name + " | bytes.bits " + f.Bits + " (bytes começam em 1)" + Environment.NewLine +
                 "Descrição original: " + f.Description + Environment.NewLine + "Na base: " + row.Raw + " → " + row.Meaning + Environment.NewLine;
             if (model.Reference != null) detail.AppendText("Outra leitura: " + row.Reference + Environment.NewLine);
+            if (f.Alternative) detail.AppendText(AioParameterCatalog.Note(f) + Environment.NewLine);
             if (f.Choices.Count > 0) detail.AppendText("Opções do mapa: " + string.Join(" | ", f.Choices.OrderBy(c => c.Key).Select(c => c.Key + " = " + model.Translations.Value(f, c.Key)).ToArray()));
             else detail.AppendText("O mapa não fornece uma tabela de nomes para os valores deste campo. O número exibido é bruto.");
         }
